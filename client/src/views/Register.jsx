@@ -64,8 +64,8 @@ function Register() {
       <div className="auth-shell">
         <aside className="auth-brand-panel">
           <Link to="/" className="auth-logo">
-            <img src="/images/logo.png" alt="Printy Nozzles" />
-            <span>PrintyNozzle</span>
+            <img src="/images/logo.png" alt="Printynozzle" />
+            <span>Printynozzle</span>
           </Link>
           <div>
             <span className="auth-kicker">Create your workspace</span>

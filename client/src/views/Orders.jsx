@@ -108,7 +108,7 @@ function Orders() {
       const allItems = (order.items || []).map((item) => ({
         id: item.id,
         name: item.product_name || order.file_name,
-        subtext: item.variant_value || item.category_name || order.material_name || "PrintyNozzle",
+        subtext: item.variant_value || item.category_name || order.material_name || "Printynozzle",
         image: item.image_url || (item.item_type === "print" ? "/images/rocket.png" : "/images/products/01.png"),
         isPrint: item.item_type === "print",
         price: Number(item.price || order.total_amount || 0),

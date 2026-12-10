@@ -117,12 +117,12 @@ const getContactPageData = async (req, res) => {
       data: {
         contactInfo: {
           companyName: contactInfo.site_name || "Printynozzle",
-          address: contactInfo.company_address || "Indira Nagar Block 3, Sodepur, Panihati, Opposite Shree Krishna Sweets, North 24 Parganas, 700110, West Bengal, India",
+          address: contactInfo.company_address || "Indira Nagar Block 3, Indira Nagar, Sodepur, Panihati, Kolkata, West Bengal 700110.",
           phone: contactInfo.support_phone || "9836609063",
           email: contactInfo.support_email || "info.printynozzle@gmail.com",
           whatsapp: contactInfo.whatsapp_number || "+919836609063",
           whatsappUrl: `https://wa.me/${(contactInfo.whatsapp_number || "+919836609063").replace(/[^0-9]/g, "")}?text=Hi%20Printynozzle%20Support!`,
-          businessHours: contactInfo.business_hours || "Mon - Sat: 10:00 AM - 7:00 PM | Sunday: Closed",
+          businessHours: contactInfo.business_hours || "Mon - Sat: 7:00 AM - 11:30 PM | Sunday: 10:00 AM - 6:00 PM",
           coordinates: { lat: 22.69, lng: 88.38 },
           mapQuery: "Sodepur, Panihati, Kolkata, West Bengal 700110",
         },
