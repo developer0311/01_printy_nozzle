@@ -2,6 +2,18 @@ import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import catalogService from "../services/catalog.service";
 import useSiteSettings from "../hooks/useSiteSettings";
+import Seo from "../components/Seo";
+import {
+  BRAND_NAME,
+  BUSINESS_ADDRESS,
+  BUSINESS_HOURS,
+  GOOGLE_MAPS_EMBED,
+  GOOGLE_MAPS_LINK,
+} from "../data/businessInfo";
+import {
+  KOLKATA_FAQS,
+  LOCAL_BUSINESS_SCHEMA,
+} from "../data/localBusinessSchema";
 import {
   Headphones,
   Clock,
@@ -31,7 +43,7 @@ const FAQ_DATA_LEFT = [
     id: 2,
     question: "What payment methods do you accept?",
     answer:
-      "We accept all major UPI applications (Google Pay, PhonePe, Paytm, CRED), Credit & Debit cards (Visa, MasterCard, RuPay), Net Banking across 50+ Indian banks, Wallets, and Cash on Delivery (COD).",
+      "We accept UPI, Google Pay, PhonePe, Paytm, and Cash.",
   },
   {
     id: 3,
@@ -39,6 +51,7 @@ const FAQ_DATA_LEFT = [
     answer:
       "Yes! We offer tiered bulk pricing and corporate rates for schools, universities, robotics clubs, and makerspaces. Submit an inquiry through our contact form with your approximate quantities for a custom quote.",
   },
+  ...KOLKATA_FAQS.filter((_, index) => index % 2 === 0),
 ];
 
 const FAQ_DATA_RIGHT = [
@@ -60,6 +73,7 @@ const FAQ_DATA_RIGHT = [
     answer:
       "We offer a 7-day hassle-free replacement and return guarantee for defective or damaged electronic components, modules, and filaments. Return pickups are arranged at zero cost to you.",
   },
+  ...KOLKATA_FAQS.filter((_, index) => index % 2 === 1),
 ];
 
 export default function Contact() {
@@ -93,8 +107,7 @@ export default function Contact() {
   const infoPhone = contactInfo?.phone || "9836609063";
   const infoEmail = contactInfo?.email || "info.printynozzle@gmail.com";
   const infoWhatsapp = contactInfo?.whatsapp || "+919836609063";
-  const infoHours = contactInfo?.businessHours || "Mon - Sat: 10:00 AM - 7:00 PM";
-  const infoCompany = contactInfo?.companyName || "PrintyNozzle";
+  const infoCompany = contactInfo?.companyName || BRAND_NAME;
 
   // Accordion State
   const [openFaq, setOpenFaq] = useState(null);
@@ -141,6 +154,12 @@ export default function Contact() {
 
   return (
     <div className="contact-page-wrapper">
+      <Seo
+        title="Contact Us | Printynozzle – 3D Printing & Electronics, Sodepur Kolkata"
+        description="Contact Printynozzle in Sodepur, Kolkata for 3D printing quotes, electronics and robotics components. Business hours, address, phone, WhatsApp and Google Maps location."
+        canonical="https://printynozzle.in/contact"
+        jsonLd={LOCAL_BUSINESS_SCHEMA}
+      />
       <div className="contact-container">
         {/* ================= HERO SECTION ================= */}
         <div className="contact-hero-section">
@@ -220,7 +239,7 @@ export default function Contact() {
 
               <img
                 src="/images/01_contact.png"
-                alt="Contact PrintyNozzle Support Tools &amp; Products"
+                alt="Contact Printynozzle Support Tools &amp; Products"
                 className="contact-hero-img"
               />
             </div>
@@ -324,7 +343,7 @@ export default function Contact() {
             <div className="contact-info-list">
               {/* Visit Us */}
               <a
-                href="https://maps.app.goo.gl/VcUXaWp4xX7P2L7r8"
+                href={GOOGLE_MAPS_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="contact-info-item"
@@ -336,6 +355,7 @@ export default function Contact() {
                 <div className="contact-info-texts">
                   <span className="contact-info-label">Visit Us</span>
                   <span className="contact-info-primary">{infoCompany}</span>
+                  <span className="contact-info-sub">{BUSINESS_ADDRESS}</span>
                   <span className="contact-info-sub">View on Google Maps &rarr;</span>
                 </div>
               </a>
@@ -348,7 +368,7 @@ export default function Contact() {
                 <div className="contact-info-texts">
                   <span className="contact-info-label">Call Us</span>
                   <span className="contact-info-primary">{infoPhone}</span>
-                  <span className="contact-info-sub">{infoHours}</span>
+                  <span className="contact-info-sub">{BUSINESS_HOURS}</span>
                 </div>
               </div>
 
@@ -383,8 +403,7 @@ export default function Contact() {
                 </div>
                 <div className="contact-info-texts">
                   <span className="contact-info-label">Business Hours</span>
-                  <span className="contact-info-primary">{infoHours}</span>
-                  <span className="contact-info-sub">Sunday: Closed</span>
+                  <span className="contact-info-primary">{BUSINESS_HOURS}</span>
                 </div>
               </div>
             </div>
@@ -396,15 +415,15 @@ export default function Contact() {
           {/* Left: Google Map Card */}
           <div className="contact-map-card">
             <iframe
-              title="Printynozzle Location"
-              src="https://maps.google.com/maps?q=Printynozzle&ll=22.6983543,88.3819912&z=16&output=embed"
+              title="Printynozzle Location – Indira Nagar Block 3, Sodepur, Kolkata"
+              src={GOOGLE_MAPS_EMBED}
               className="contact-map-iframe"
               allowFullScreen=""
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
             <a
-              href="https://maps.app.goo.gl/VcUXaWp4xX7P2L7r8"
+              href={GOOGLE_MAPS_LINK}
               target="_blank"
               rel="noopener noreferrer"
               className="map-open-link-btn"

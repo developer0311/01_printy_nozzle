@@ -18,7 +18,7 @@ function Navbar() {
     onProductsPage && new URLSearchParams(location.search).get("sort") === "bestselling";
   const isProductsActive = onProductsPage && !isBestSellingView;
   const isBestSellersActive = onProductsPage && isBestSellingView;
-  const isPrintingActive = ["/3d-printing", "/printing", "/filaments"].includes(location.pathname);
+  const isPrintingActive = ["/3d-printing", "/printing", "/filaments", "/3d-printing-kolkata"].includes(location.pathname);
   const isBatteriesActive = location.pathname === "/batteries";
 
   /* =====================================================
@@ -486,7 +486,7 @@ useEffect(() => {
           <NavLink to="/" className="brand-logo" onClick={closeNavbar}>
             <img
               src="/images/logo-final.png?v=2"
-              alt="Printy Nozzles"
+              alt="Printynozzle"
               className="brand-logo-image"
             />
           </NavLink>
@@ -796,6 +796,12 @@ useEffect(() => {
                     <i className="bi bi-boxes"></i>
 
                     <span>Custom 3D Print</span>
+                  </NavLink>
+
+                  <NavLink to="/3d-printing-kolkata" onClick={closeNavbar}>
+                    <i className="bi bi-geo-alt"></i>
+
+                    <span>3D Printing in Kolkata</span>
                   </NavLink>
 
                   <NavLink to="/filaments" onClick={closeNavbar}>
@@ -1326,6 +1332,22 @@ useEffect(() => {
               onClick={closeNavbar}
             >
               <span>Custom 3D Print</span>
+
+              <i className="bi bi-chevron-right"></i>
+            </NavLink>
+
+            {/* =================================================
+                3D PRINTING IN KOLKATA
+                ================================================= */}
+
+            <NavLink
+              to="/3d-printing-kolkata"
+              className={({ isActive }) =>
+                `mobile-nav-link ${isActive ? "active" : ""}`
+              }
+              onClick={closeNavbar}
+            >
+              <span>3D Printing in Kolkata</span>
 
               <i className="bi bi-chevron-right"></i>
             </NavLink>

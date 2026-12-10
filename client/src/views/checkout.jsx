@@ -684,7 +684,7 @@ export default function Checkout() {
           key: gateway.key_id,
           amount: gateway.amount,
           currency: gateway.currency || "INR",
-          name: "PrintyNozzle",
+          name: "Printynozzle",
           description: `Order ${placedOrder.order_number}`,
           order_id: gateway.razorpay_order_id,
           prefill: {
@@ -1728,7 +1728,7 @@ export default function Checkout() {
 
               {/* Card 4: Why Shop With Printynozzle? */}
               <div className="checkout-card">
-                <h3 className="why-shop-title">Why Shop With PrintyNozzle?</h3>
+                <h3 className="why-shop-title">Why Shop With Printynozzle?</h3>
                 <div className="why-shop-perks">
                   <div className="why-perk-item">
                     <div className="why-perk-icon">

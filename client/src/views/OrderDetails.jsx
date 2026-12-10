@@ -126,7 +126,7 @@ const OrderDetails = () => {
         const mappedItems = (data.items || []).map((item) => ({
           id: item.id,
           name: item.product_name,
-          subtext: item.variant_value || item.category_name || "PrintyNozzle",
+          subtext: item.variant_value || item.category_name || "Printynozzle",
           image: item.image_url || (item.item_type === "print" ? "/images/rocket.png" : "/images/products/01.png"),
           price: Number(item.price || 0),
           qty: Number(item.quantity || 1),

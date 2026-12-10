@@ -3,12 +3,17 @@ import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import catalogService from "../services/catalog.service";
 // import footerData from "../data/footer.json";
+import {
+  BRAND_NAME,
+  BUSINESS_ADDRESS,
+  GOOGLE_MAPS_LINK,
+} from "../data/businessInfo";
 import "../../public/css/footer.css";
 
 let footerData = {
   brand: {
     logo: "/images/logo.png",
-    name: "PrintyNozzle",
+    name: BRAND_NAME,
     description:
       "Print. Build. Innovate. Quality 3D printing solutions, components, and electronics for makers and creators.",
   },
@@ -28,6 +33,10 @@ let footerData = {
         {
           label: "3d Printing",
           url: "/3d-printing",
+        },
+        {
+          label: "3D Printing in Kolkata",
+          url: "/3d-printing-kolkata",
         },
         {
           label: "Filaments",
@@ -122,9 +131,9 @@ let footerData = {
     { key: "whatsapp", name: "WhatsApp", url: "" },
   ],
 
-  payments: ["VISA", "Mastercard", "UPI", "RuPay"],
+  payments: ["UPI", "Google Pay", "PhonePe", "Paytm", "Cash"],
 
-  copyright: "PrintyNozzle. All rights reserved.",
+  copyright: "Printynozzle. All rights reserved.",
 };
 
 const normalizeSocialUrl = (url = "", key = "", name = "") => {
@@ -278,6 +287,17 @@ function Footer() {
 
           <p>{footerData.brand.description}</p>
 
+          <address className="pn-footer-address">
+            <i className="bi bi-geo-alt" aria-hidden="true"></i>
+            <a
+              href={GOOGLE_MAPS_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {BUSINESS_ADDRESS}
+            </a>
+          </address>
+
           {activeSocials.length > 0 && (
             <div className="pn-socials">
               {activeSocials.map((social) => {
@@ -347,21 +367,7 @@ function Footer() {
 
         <div className="pn-payment-methods">
           {footerData.payments.map((payment) => (
-            <span
-              key={payment}
-              className={
-                payment.toLowerCase() === "mastercard" ? "pn-mastercard" : ""
-              }
-            >
-              {payment === "Mastercard" && (
-                <span className="pn-card-circles">
-                  <i></i>
-                  <i></i>
-                </span>
-              )}
-
-              {payment}
-            </span>
+            <span key={payment}>{payment}</span>
           ))}
         </div>
       </div>

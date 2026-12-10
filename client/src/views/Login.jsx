@@ -49,8 +49,8 @@ function Login() {
       <div className="auth-shell">
         <aside className="auth-brand-panel">
           <Link to="/" className="auth-logo">
-            <img src="/images/logo.png" alt="Printy Nozzles" />
-            <span>PrintyNozzle</span>
+            <img src="/images/logo.png" alt="Printynozzle" />
+            <span>Printynozzle</span>
           </Link>
           <div>
             <span className="auth-kicker">Maker commerce</span>
@@ -72,7 +72,7 @@ function Login() {
             <span className="auth-kicker">Account access</span>
             <h3>Welcome back</h3>
             <p className="auth-muted">
-              Use your PrintyNozzle customer or admin account to continue.
+              Use your Printynozzle customer or admin account to continue.
             </p>
 
             <form onSubmit={handleSubmit}>

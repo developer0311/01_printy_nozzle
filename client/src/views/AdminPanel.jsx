@@ -3019,10 +3019,10 @@ function AdminPanel() {
     <div className="admin-page">
       <aside className="admin-sidebar">
         <Link to="/" className="admin-brand">
-          <img src="/images/logo.png" alt="Printy Nozzles" />
+          <img src="/images/logo.png" alt="Printynozzle" />
           <span className="admin-brand-text">
             <strong>Admin</strong>
-            <small>PrintyNozzle Control Room</small>
+            <small>Printynozzle Control Room</small>
           </span>
         </Link>
         <nav className="admin-tabs">
@@ -3105,7 +3105,7 @@ function AdminPanel() {
       <main className="admin-main">
         <header className="admin-header">
           <div>
-            <span className="admin-kicker">PrintyNozzle Control Room</span>
+            <span className="admin-kicker">Printynozzle Control Room</span>
             <h1>{tabs.find((tab) => tab.id === activeTab)?.label}</h1>
             <p className="admin-header-sub">
               {{
@@ -6406,7 +6406,7 @@ function AdminPanel() {
                   <>
                     <header className="admin-inquiry-head">
                       <div>
-                        <span className="admin-kicker">PrintyNozzle Control Room</span>
+                        <span className="admin-kicker">Printynozzle Control Room</span>
                         <h1>Inquiry {contactTicketNo(selectedContactDetail.id)}</h1>
                         <p className="admin-header-sub">View conversation and reply to the customer.</p>
                         <span className="admin-header-meta">

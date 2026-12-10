@@ -28,7 +28,7 @@ const POLICIES = {
       {
         heading: "Payments & Files",
         body: [
-          "Online payments are processed securely by Razorpay — card and UPI credentials never touch our servers.",
+          "Online payments are processed securely by Razorpay — payment credentials never touch our servers.",
           "3D model files you upload are used only to manufacture your order and are never shared publicly.",
           "Payment screenshots shared for QR orders are used only for payment verification.",
         ],
@@ -99,7 +99,7 @@ const POLICIES = {
       {
         heading: "Payments",
         body: [
-          "We accept UPI, cards, net banking, wallets via Razorpay, direct QR/UPI transfer with screenshot verification, and Cash on Delivery on eligible pincodes.",
+          "We accept UPI, Google Pay, PhonePe, Paytm, and Cash.",
           "Orders paid by QR are confirmed only after our team verifies the payment screenshot.",
         ],
       },
@@ -194,7 +194,7 @@ export default function Policy({ page = "privacy" }) {
               <strong>Questions about this policy?</strong>
               <span>
                 Email <a href="mailto:info.printynozzle@gmail.com">info.printynozzle@gmail.com</a> or
-                call <a href="tel:+919836609063">9836609063</a> (Mon – Sat, 10 AM – 7 PM).
+                call <a href="tel:+919836609063">9836609063</a> (Mon – Sat, 7 AM – 11:30 PM; Sun, 10 AM – 6 PM).
               </span>
             </div>
           </article>

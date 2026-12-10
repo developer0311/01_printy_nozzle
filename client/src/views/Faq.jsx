@@ -12,11 +12,11 @@ const FAQ_GROUPS = [
       },
       {
         q: "How can I contact support?",
-        a: "Email info.printynozzle@gmail.com or call 9836609063 (Mon – Sat, 10 AM – 7 PM). You can also use the Contact page form — we usually reply within a few hours.",
+        a: "Email info.printynozzle@gmail.com or call 9836609063 (Mon – Sat, 7 AM – 11:30 PM; Sun, 10 AM – 6 PM). You can also use the Contact page form — we usually reply within a few hours.",
       },
       {
         q: "Where are you located?",
-        a: "145 Indira Nagar Block 3, Panihati, Sodepur, Opposite Shree Krishna Sweets, North 24 Parganas, 700110, West Bengal, India.",
+        a: "Indira Nagar Block 3, Indira Nagar, Sodepur, Panihati, Kolkata, West Bengal 700110.",
       },
     ],
   },
@@ -25,7 +25,7 @@ const FAQ_GROUPS = [
     items: [
       {
         q: "What payment methods do you accept?",
-        a: "UPI, credit/debit cards, net banking and wallets via Razorpay, direct QR/UPI transfer with screenshot verification, and Cash on Delivery on eligible pincodes.",
+        a: "UPI, Google Pay, PhonePe, Paytm, and Cash.",
       },
       {
         q: "How does Pay with QR work?",
@@ -175,7 +175,7 @@ export default function Faq() {
               <strong>Still stuck?</strong>
               <span>
                 Email <a href="mailto:info.printynozzle@gmail.com">info.printynozzle@gmail.com</a> or
-                call <a href="tel:+919836609063">9836609063</a> (Mon – Sat, 10 AM – 7 PM).
+                call <a href="tel:+919836609063">9836609063</a> (Mon – Sat, 7 AM – 11:30 PM; Sun, 10 AM – 6 PM).
               </span>
             </div>
           </article>

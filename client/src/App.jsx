@@ -27,6 +27,7 @@ import Filaments from "./views/Filaments";
 import Batteries from "./views/Batteries";
 import Policy from "./views/Policy";
 import Faq from "./views/Faq";
+import Kolkata3dPrinting from "./views/Kolkata3dPrinting";
 import AdminPanel from "./views/AdminPanel";
 
 function App() {
@@ -46,6 +47,7 @@ function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/3d-printing" element={<Printing />} />
+              <Route path="/3d-printing-kolkata" element={<Kolkata3dPrinting />} />
               <Route path="/printing" element={<Printing />} />
               <Route path="/products" element={<Product />} />
               <Route path="/filaments" element={<Filaments />} />

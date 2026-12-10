@@ -47,7 +47,7 @@ export default function useSiteSettings() {
 
   return {
     settings,
-    siteName: settings.site_name || "PrintyNozzle",
+    siteName: settings.site_name || "Printynozzle",
     siteTagline: settings.site_tagline || "",
     supportEmail: settings.support_email || "",
     supportPhone: settings.support_phone || "",

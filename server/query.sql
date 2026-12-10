@@ -1,5 +1,5 @@
 ﻿-- ============================================================
--- ElectroLab / PrintyNozzle — Complete MySQL Database Schema
+-- ElectroLab / Printynozzle — Complete MySQL Database Schema
 -- Run this file in phpMyAdmin to create all tables & seed data
 -- ============================================================
 
@@ -675,8 +675,8 @@ INSERT INTO site_settings (setting_key, setting_value, setting_type, description
 ('social_whatsapp_url', '', 'string', 'whatsapp profile URL shown in the footer'),
 ('social_whatsapp_enabled', '0', 'boolean', 'Show whatsapp in the footer (1 = on)'),
 ('company_phone', '9836609063', 'string', 'Company phone printed on invoices'),
-('company_address', '145 Indira Nagar Block 3, Panihati, Sodepur, Opposite Shree Krishna Sweets, North 24 Parganas, 700110, West Bengal, India', 'string', 'Office Address'),
-('business_hours', 'Mon - Sat: 10:00 AM - 7:00 PM | Sunday: Closed', 'string', 'Working Hours'),
+('company_address', 'Indira Nagar Block 3, Indira Nagar, Sodepur, Panihati, Kolkata, West Bengal 700110.', 'string', 'Office Address'),
+('business_hours', 'Mon - Sat: 7:00 AM - 11:30 PM | Sunday: 10:00 AM - 6:00 PM', 'string', 'Working Hours'),
 ('smooth_finish_per_gram', '3', 'number', 'Extra cost per gram for smooth finish'),
 ('printing_delivery_days', '3 - 5 Working Days', 'string', 'Estimated delivery window shown on the 3D printing page'),
 ('printing_delivery_region', 'Across India', 'string', 'Delivery region shown on the 3D printing page'),
