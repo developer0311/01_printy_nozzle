@@ -15,6 +15,7 @@ ensureDir("uploads/prints");
 ensureDir("uploads/payments");
 ensureDir("uploads/tmp");
 ensureDir("uploads/slice-cache");
+ensureDir("uploads/kolkata-gallery");
 
 /* ============ Product Image Upload ============ */
 const productImageStorage = multer.diskStorage({
@@ -107,6 +108,27 @@ const paymentScreenshotUpload = multer({
   },
 });
 
+/* ============ Kolkata Gallery Image Upload (all picture formats) ============
+ * Used by Admin → Kolkata Gallery tab. Accepts any image/* file up to 10MB. */
+const galleryImageStorage = multer.diskStorage({
+  destination: "uploads/kolkata-gallery/",
+  filename: (req, file, cb) => {
+    const uniqueName = Date.now() + "-" + Math.round(Math.random() * 1e9);
+    cb(null, uniqueName + path.extname(file.originalname));
+  },
+});
+
+const galleryImageUpload = multer({
+  storage: galleryImageStorage,
+  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype && file.mimetype.startsWith("image/")) {
+      return cb(null, true);
+    }
+    cb(new Error("Only image files are allowed for the gallery"));
+  },
+});
+
 /* ============ 3D Slice-Quote Temp Upload (sliced, never stored) ============ */
 const sliceFileUpload = multer({
   storage: multer.diskStorage({
@@ -166,4 +188,5 @@ module.exports = {
   paymentScreenshotUpload,
   sliceFileUpload,
   printQrUpload,
+  galleryImageUpload,
 };

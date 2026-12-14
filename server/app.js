@@ -82,6 +82,13 @@ try {
   console.warn("⚠️ activateCategories preload skipped:", e.message);
 }
 
+// Self-healing DB migration for the Kolkata 3D printing gallery table
+try {
+  require("./utils/kolkataGallerySchema");
+} catch (e) {
+  console.warn("⚠️ kolkataGallerySchema preload skipped:", e.message);
+}
+
 // Client Routers
 const authRoutes = require("./routers/authRoutes");
 const profileRoutes = require("./routers/profileRoutes");
@@ -99,6 +106,7 @@ const contactRoutes = require("./routers/contactRoutes");
 const shippingRoutes = require("./routers/shippingRoutes");
 const webhookRoutes = require("./routers/webhookRoutes");
 const couponRoutes = require("./routers/couponRoutes");
+const kolkataGalleryRoutes = require("./routers/kolkataGalleryRoutes");
 
 // Admin Routers
 const adminDashboardRoutes = require("./routers/admin/adminDashboardRoutes");
@@ -114,6 +122,7 @@ const adminSettingsRoutes = require("./routers/admin/adminSettingsRoutes");
 const adminNewsletterRoutes = require("./routers/admin/adminNewsletterRoutes");
 const adminReviewRoutes = require("./routers/admin/adminReviewRoutes");
 const adminShippingRoutes = require("./routers/admin/adminShippingRoutes");
+const adminKolkataGalleryRoutes = require("./routers/admin/kolkataGalleryRoutes");
 
 const app = express();
 
@@ -170,6 +179,7 @@ app.use("/api/contact", contactRoutes);
 app.use("/api/shipping", shippingRoutes);
 app.use("/api/webhooks", webhookRoutes);
 app.use("/api/coupons", couponRoutes);
+app.use("/api/kolkata-gallery", kolkataGalleryRoutes);
 
 /* ================= ADMIN API ROUTES ================= */
 app.use("/api/admin/dashboard", adminDashboardRoutes);
@@ -185,6 +195,7 @@ app.use("/api/admin/settings", adminSettingsRoutes);
 app.use("/api/admin/newsletter", adminNewsletterRoutes);
 app.use("/api/admin/reviews", adminReviewRoutes);
 app.use("/api/admin/shipping", adminShippingRoutes);
+app.use("/api/admin/kolkata-gallery", adminKolkataGalleryRoutes);
 
 /* ================= 404 HANDLER ================= */
 app.use((req, res) => {
