@@ -1,12 +1,139 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
+import galleryService from "../services/gallery.service";
 import {
   BUSINESS_ADDRESS,
   GOOGLE_MAPS_LINK,
   WHATSAPP_LINK,
 } from "../data/businessInfo";
 import "../../public/css/kolkata-3d-printing.css";
+
+/* ==========================================================================
+   JSON-LD Structured Data for /3d-printing-kolkata
+   ========================================================================== */
+const KOLKATA_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://printynozzle.in/#business",
+      name: "Printynozzle 3D printing service",
+      alternateName: "Printynozzle",
+      url: "https://printynozzle.in/3d-printing-kolkata",
+      image: "https://printynozzle.in/images/logo-final.png?v=2",
+      telephone: "+919836609063",
+      email: "info.printynozzle@gmail.com",
+      priceRange: "₹",
+      paymentAccepted: "UPI, Google Pay, PhonePe, Paytm, Cash",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Indira Nagar Block 3, Indira Nagar, Sodepur, Panihati",
+        addressLocality: "Kolkata",
+        addressRegion: "West Bengal",
+        postalCode: "700110",
+        addressCountry: "IN",
+      },
+      areaServed: [
+        "Sodepur",
+        "Panihati",
+        "Barrackpore",
+        "Khardaha",
+        "Agarpara",
+        "Belgharia",
+        "Dum Dum",
+        "Salt Lake",
+        "Kolkata",
+        "India",
+      ],
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+          ],
+          opens: "07:00",
+          closes: "23:30",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: "Sunday",
+          opens: "10:00",
+          closes: "18:00",
+        },
+      ],
+    },
+    {
+      "@type": "Service",
+      serviceType: "Custom & Multicolour 3D Printing Service in Kolkata",
+      provider: {
+        "@id": "https://printynozzle.in/#business",
+      },
+      areaServed: {
+        "@type": "City",
+        name: "Kolkata",
+      },
+      url: "https://printynozzle.in/3d-printing-kolkata",
+      offers: {
+        "@type": "Offer",
+        priceCurrency: "INR",
+        price: "4.50",
+        unitText: "per gram",
+        availability: "https://schema.org/InStock",
+      },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "How much does 3D printing cost in Kolkata at Printynozzle?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Custom 3D printing at Printynozzle starts at ₹4.50 per gram for PLA and PLA+, ₹5.50/g for PETG, ₹6.00/g for PLA Matte, ₹8.00/g for ABS and ASA, and ₹10.00/g for flexible TPU. Send your 3D file on WhatsApp (+91 98366 09063) for a quick quote.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What file formats do you accept, and can you design a 3D model from a sketch?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We accept .STL, .3MF, .OBJ, and .STEP files. If you do not have a 3D file, share your dimensions, reference photos, or a rough sketch on WhatsApp and we can create a custom 3D model for you.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Do you offer multicolour 3D printing and college robotics prototyping?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. We offer both single-colour and multicolour 3D printing, custom electronics enclosures, mechanical brackets, miniatures, lithophanes, and personalized gifts. We also stock ESP32, Arduino, sensors, servo motors, displays, filaments, and lithium battery packs for school, college, and university robotics projects.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can I pick up my order in Kolkata or get doorstep delivery?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. You can pick up your order from our Sodepur, Panihati workshop (Indira Nagar Block 3, Kolkata 700110) or choose fast local delivery across Barrackpore, Khardaha, Agarpara, Belgharia, Dum Dum, Salt Lake, and Kolkata. We also ship across India with free standard shipping on orders over ₹999.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What payment methods do you accept?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We accept UPI, Google Pay, PhonePe, Paytm, and Cash. We do not accept credit or debit cards.",
+          },
+        },
+      ],
+    },
+  ],
+};
 
 const PRINT_ITEMS = [
   {
@@ -56,13 +183,105 @@ const DELIVERY_AREAS = [
   "Kolkata",
 ];
 
+const PRICING_ROWS = [
+  {
+    material: "PLA / PLA+",
+    rate: "₹4.50 / g",
+    bestFor: "Prototypes, functional models, decor, toys",
+  },
+  {
+    material: "PLA Matte",
+    rate: "₹6.00 / g",
+    bestFor: "Display models, miniatures, smooth matte decor",
+  },
+  {
+    material: "PETG / PETG HS",
+    rate: "₹5.50 / g",
+    bestFor: "Strong functional parts, electronics enclosures",
+  },
+  {
+    material: "ABS",
+    rate: "₹8.00 / g",
+    bestFor: "Heat-resistant mechanical parts, tools",
+  },
+  {
+    material: "ASA",
+    rate: "₹8.00 / g",
+    bestFor: "UV-stable outdoor & automotive parts",
+  },
+  {
+    material: "TPU (Flexible)",
+    rate: "₹10.00 / g",
+    bestFor: "Flexible parts, gaskets, wearables",
+  },
+];
+
+const KOLKATA_FAQS = [
+  {
+    question:
+      "How much does 3D printing cost in Kolkata at Printynozzle?",
+    answer:
+      "Custom 3D printing at Printynozzle starts at ₹4.50 per gram for PLA and PLA+, ₹5.50/g for PETG, ₹6.00/g for PLA Matte, ₹8.00/g for ABS and ASA, and ₹10.00/g for flexible TPU. Send your 3D file on WhatsApp (+91 98366 09063) for a quick quote.",
+  },
+  {
+    question:
+      "What file formats do you accept, and can you design a 3D model from a sketch?",
+    answer:
+      "We accept .STL, .3MF, .OBJ, and .STEP files. If you do not have a 3D file, share your dimensions, reference photos, or a rough sketch on WhatsApp and we can create a custom 3D model for you.",
+  },
+  {
+    question: "Do you offer multicolour 3D printing and college robotics prototyping?",
+    answer:
+      "Yes. We offer both single-colour and multicolour 3D printing, custom electronics enclosures, mechanical brackets, miniatures, lithophanes, and personalized gifts. We also stock ESP32, Arduino, sensors, servo motors, displays, filaments, and lithium battery packs for school, college, and university robotics projects.",
+  },
+  {
+    question: "Can I pick up my order in Kolkata or get doorstep delivery?",
+    answer:
+      "Yes. You can pick up your order from our Sodepur, Panihati workshop (Indira Nagar Block 3, Kolkata 700110) or choose fast local delivery across Barrackpore, Khardaha, Agarpara, Belgharia, Dum Dum, Salt Lake, and Kolkata. We also ship across India with free standard shipping on orders over ₹999.",
+  },
+  {
+    question: "What payment methods do you accept?",
+    answer:
+      "We accept UPI, Google Pay, PhonePe, Paytm, and Cash. We do not accept credit or debit cards.",
+  },
+];
+
 export default function Kolkata3dPrinting() {
+  const [galleryImages, setGalleryImages] = useState([]);
+  const [galleryLoading, setGalleryLoading] = useState(true);
+  const [openFaq, setOpenFaq] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    const loadGallery = async () => {
+      try {
+        const res = await galleryService.getGallery();
+        if (active) {
+          setGalleryImages(Array.isArray(res.data?.data) ? res.data.data : []);
+        }
+      } catch {
+        if (active) setGalleryImages([]);
+      } finally {
+        if (active) setGalleryLoading(false);
+      }
+    };
+    loadGallery();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const toggleFaq = (id) => {
+    setOpenFaq((prev) => (prev === id ? null : id));
+  };
+
   return (
     <div className="kolkata-page">
       <Seo
         title="3D Printing Service in Kolkata | Custom & Multicolour Prints – Printynozzle"
-        description="Fast, affordable custom & multicolour 3D printing in Sodepur, Kolkata. Print .STL/.3MF files in PLA, PETG, TPU, ABS & ASA + robotics parts. WhatsApp for a quick quote."
+        description="Custom & multicolour 3D printing shop in Sodepur, Kolkata starting at ₹4.50/g. PLA, PETG, TPU, ABS & ASA from STL, 3MF, OBJ & STEP files. Local pickup, Kolkata delivery & pan-India shipping."
         canonical="https://printynozzle.in/3d-printing-kolkata"
+        jsonLd={KOLKATA_JSON_LD}
       />
 
       {/* ================= HERO ================= */}
@@ -159,6 +378,51 @@ export default function Kolkata3dPrinting() {
         </div>
       </section>
 
+      {/* ================= PRICING TABLE (NEW) ================= */}
+      <section id="kolkata-pricing" className="kolkata-section">
+        <div className="kolkata-section-head">
+          <h2>3D Printing Rates in Kolkata</h2>
+          <p>
+            Transparent per-gram pricing for custom FDM 3D printing in
+            Kolkata. Upload your file or message us on WhatsApp for an exact
+            quote.
+          </p>
+        </div>
+
+        <div className="kolkata-pricing-wrap">
+          <table className="kolkata-pricing-table">
+            <thead>
+              <tr>
+                <th>Material</th>
+                <th>Rate (per gram)</th>
+                <th>Best For</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PRICING_ROWS.map((row) => (
+                <tr key={row.material}>
+                  <td>{row.material}</td>
+                  <td>{row.rate}</td>
+                  <td>{row.bestFor}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p className="kolkata-pricing-note">
+          <a
+            href="https://wa.me/919836609063"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get an Instant Quote on WhatsApp (+91 98366 09063)
+          </a>{" "}
+          or{" "}
+          <Link to="/3d-printing">Upload Your 3D File Online</Link>.
+        </p>
+      </section>
+
       {/* ================= HOW TO ORDER ================= */}
       <section className="kolkata-section kolkata-section-alt">
         <div className="kolkata-section-head">
@@ -228,6 +492,113 @@ export default function Kolkata3dPrinting() {
               <i className="bi bi-box-seam"></i>
               Free shipping on orders over ₹999.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= GALLERY (NEW) ================= */}
+      <section id="kolkata-gallery" className="kolkata-section kolkata-section-alt">
+        <div className="kolkata-section-head">
+          <h2>Recent 3D Prints from Our Kolkata Workshop</h2>
+          <p>
+            Custom models, multicolour prints, robotics parts and prototypes
+            made at our Sodepur, Panihati facility.
+          </p>
+        </div>
+
+        {galleryLoading ? (
+          <div className="kolkata-empty">Loading gallery…</div>
+        ) : galleryImages.length === 0 ? (
+          <div className="kolkata-empty">
+            No prints uploaded yet. Add photos from the Admin → Kolkata
+            Gallery tab.
+          </div>
+        ) : (
+          <div className="kolkata-gallery-grid">
+            {galleryImages.map((img) => (
+              <figure
+                key={img.id}
+                className="kolkata-gallery-item"
+              >
+                <img
+                  src={img.image_url || img.url}
+                  alt={img.alt_text || "Custom 3D printed model by Printynozzle in Sodepur, Kolkata"}
+                  loading="lazy"
+                />
+                {img.caption && (
+                  <figcaption className="kolkata-gallery-caption">
+                    {img.caption}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* ================= FAQs (NEW) ================= */}
+      <section id="kolkata-faqs" className="kolkata-section">
+        <div className="kolkata-section-head">
+          <h2>Frequently Asked Questions — 3D Printing in Kolkata</h2>
+          <p>
+            Everything you need to know about custom 3D printing, pricing and
+            delivery in Kolkata.
+          </p>
+        </div>
+
+        <div className="kolkata-faq-grid">
+          <div className="kolkata-faq-column">
+            {KOLKATA_FAQS.filter((_, index) => index % 2 === 0).map((faq, index) => {
+              const id = `kolkata-faq-left-${index}`;
+              const isOpen = openFaq === id;
+              return (
+                <div
+                  key={id}
+                  className={`kolkata-faq-item ${isOpen ? "open" : ""}`}
+                >
+                  <button
+                    type="button"
+                    className="kolkata-faq-header"
+                    onClick={() => toggleFaq(id)}
+                  >
+                    <span className="kolkata-faq-question">{faq.question}</span>
+                    <span className="kolkata-faq-icon">
+                      <i className="bi bi-chevron-down"></i>
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <div className="kolkata-faq-body">{faq.answer}</div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="kolkata-faq-column">
+            {KOLKATA_FAQS.filter((_, index) => index % 2 === 1).map((faq, index) => {
+              const id = `kolkata-faq-right-${index}`;
+              const isOpen = openFaq === id;
+              return (
+                <div
+                  key={id}
+                  className={`kolkata-faq-item ${isOpen ? "open" : ""}`}
+                >
+                  <button
+                    type="button"
+                    className="kolkata-faq-header"
+                    onClick={() => toggleFaq(id)}
+                  >
+                    <span className="kolkata-faq-question">{faq.question}</span>
+                    <span className="kolkata-faq-icon">
+                      <i className="bi bi-chevron-down"></i>
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <div className="kolkata-faq-body">{faq.answer}</div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -67,6 +67,7 @@ import {
   Upload,
 } from "lucide-react";
 import adminService from "../services/admin.service";
+import galleryService from "../services/gallery.service";
 import ManualOrders from "../components/admin/ManualOrders";
 import "../../public/css/admin.css";
 
@@ -238,6 +239,10 @@ function AdminPanel() {
   const [subscribers, setSubscribers] = useState([]);
   const [contacts, setContacts] = useState([]);
   const [banners, setBanners] = useState([]);
+  const [galleryImages, setGalleryImages] = useState([]);
+  const [galleryLoading, setGalleryLoading] = useState(false);
+  const [galleryUploading, setGalleryUploading] = useState(false);
+  const [galleryFiles, setGalleryFiles] = useState([]);
   const [siteSettings, setSiteSettings] = useState({});
   const [salesChart, setSalesChart] = useState({ monthlySales: [], statusDistribution: [] });
   const [activeModal, setActiveModal] = useState(null);
@@ -523,6 +528,13 @@ function AdminPanel() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTab, printSubTab]);
+
+  // Load Kolkata Gallery when its tab is opened.
+  useEffect(() => {
+    if (activeTab === "kolkata-gallery") {
+      loadGallery();
+    }
+  }, [activeTab]);
 
   const updateQuotationStatus = async (id, status) => {
     try {
@@ -1418,6 +1430,60 @@ function AdminPanel() {
       loadAdminData();
     } catch (error) {
       toast.error(error?.response?.data?.message || "Material delete failed");
+    }
+  };
+
+  /* ===== Kolkata Gallery ===== */
+  const loadGallery = async () => {
+    setGalleryLoading(true);
+    try {
+      const res = await galleryService.getAdminGallery();
+      setGalleryImages(res.data?.data || []);
+    } catch (error) {
+      toast.error(error?.response?.data?.message || "Unable to load gallery");
+      setGalleryImages([]);
+    } finally {
+      setGalleryLoading(false);
+    }
+  };
+
+  const handleKolkataGallerySelect = (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    setGalleryFiles((prev) => [...prev, ...files]);
+  };
+
+  const removeGalleryFile = (index) => {
+    setGalleryFiles((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const submitGalleryUpload = async (event) => {
+    event.preventDefault();
+    if (!galleryFiles.length) {
+      toast.error("Choose at least one image to upload");
+      return;
+    }
+    setGalleryUploading(true);
+    try {
+      await galleryService.uploadGalleryImages(galleryFiles);
+      toast.success("Gallery image(s) uploaded");
+      setGalleryFiles([]);
+      await loadGallery();
+    } catch (error) {
+      toast.error(error?.response?.data?.message || "Gallery upload failed");
+    } finally {
+      setGalleryUploading(false);
+    }
+  };
+
+  const deleteGalleryImage = async (id) => {
+    if (!window.confirm("Delete this gallery image? This cannot be undone.")) return;
+    try {
+      await galleryService.deleteGalleryImage(id);
+      toast.success("Gallery image deleted");
+      setGalleryImages((prev) => prev.filter((img) => img.id !== id));
+    } catch (error) {
+      toast.error(error?.response?.data?.message || "Delete failed");
     }
   };
 
@@ -2554,6 +2620,7 @@ function AdminPanel() {
     { id: "manual", label: "Manual Orders", Icon: FileText },
     { id: "printing", label: "3D Printing", Icon: Cuboid },
     { id: "batteries", label: "Battery Packs", Icon: BatteryCharging },
+    { id: "kolkata-gallery", label: "Kolkata Gallery", Icon: ImageIcon },
     { id: "users", label: "Users", Icon: Users },
     { id: "coupons", label: "Coupons", Icon: Tag },
     { id: "catalog", label: "Catalog", Icon: Layers },
@@ -2567,7 +2634,7 @@ function AdminPanel() {
   const navGroups = [
     { label: "Overview", ids: ["dashboard"] },
     { label: "Sales", ids: ["orders", "manual", "printing", "batteries", "coupons"] },
-    { label: "Catalog", ids: ["products", "catalog", "brands", "reviews"] },
+    { label: "Catalog", ids: ["products", "catalog", "brands", "reviews", "kolkata-gallery"] },
     { label: "Customers", ids: ["users", "subscribers", "contacts"] },
     { label: "System", ids: ["settings"] },
   ];
@@ -3122,6 +3189,8 @@ function AdminPanel() {
                 subscribers: "Newsletter audience and retention.",
                 contacts: "Customer inquiries waiting for a reply.",
                 settings: "Store configuration, shipping, tax and content.",
+                "kolkata-gallery":
+                  "Manage photos for the /3d-printing-kolkata landing page gallery.",
               }[activeTab] || "Manage your store."}
             </p>
             <span className="admin-header-meta">
@@ -6128,6 +6197,145 @@ function AdminPanel() {
                       ))
                     ) : (
                       <div className="admin-empty small">No subscribers yet</div>
+                    )}
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {activeTab === "kolkata-gallery" && (
+              <section className="admin-grid">
+                <div className="admin-panel">
+                  <div className="admin-panel-title-row">
+                    <div>
+                      <h2>Kolkata Gallery</h2>
+                      <p className="admin-panel-subtitle">
+                        Photos shown on the /3d-printing-kolkata landing page.
+                        Upload PNG, JPG, WEBP, GIF, SVG or other image files.
+                      </p>
+                    </div>
+                    <span className="admin-count-badge">
+                      {galleryImages.length} image(s)
+                    </span>
+                  </div>
+
+                  {/* Upload */}
+                  <div className="admin-form-card" style={{ marginTop: 16 }}>
+                    <h3 style={{ margin: "0 0 10px", fontSize: 15 }}>Upload Gallery Images</h3>
+                    <form onSubmit={submitGalleryUpload} className="admin-upload-form" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                      <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+                        <input
+                          type="file"
+                          multiple
+                          accept="image/*"
+                          onChange={handleKolkataGallerySelect}
+                          className="admin-input"
+                          style={{ flex: 1, minWidth: 220 }}
+                        />
+                        <button
+                          type="submit"
+                          className="admin-primary"
+                          disabled={galleryUploading || !galleryFiles.length}
+                        >
+                          {galleryUploading ? "Uploading…" : "Upload"}
+                        </button>
+                      </div>
+
+                      {galleryFiles.length > 0 && (
+                        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 4 }}>
+                          {galleryFiles.map((file, index) => (
+                            <div
+                              key={index}
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 6,
+                                background: "#fff4ea",
+                                padding: "6px 10px",
+                                borderRadius: 8,
+                                fontSize: 12,
+                                border: "1px solid #ffe0c4",
+                              }}
+                            >
+                              <span title={file.name}>{file.name}</span>
+                              <button
+                                type="button"
+                                onClick={() => removeGalleryFile(index)}
+                                style={{
+                                  background: "transparent",
+                                  border: "none",
+                                  color: "#c25600",
+                                  cursor: "pointer",
+                                  fontWeight: 700,
+                                  padding: 0,
+                                  lineHeight: 1,
+                                }}
+                              >
+                                ×
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </form>
+                  </div>
+
+                  {/* Gallery list */}
+                  <div className="admin-panel" style={{ marginTop: 20 }}>
+                    <h3 style={{ margin: "0 0 10px", fontSize: 15 }}>
+                      Gallery Images
+                    </h3>
+                    {galleryLoading ? (
+                      <div className="admin-empty small">Loading…</div>
+                    ) : galleryImages.length === 0 ? (
+                      <div className="admin-empty small">
+                        No gallery images yet. Upload some above.
+                      </div>
+                    ) : (
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 10 }}>
+                        {galleryImages.map((img) => (
+                          <div
+                            key={img.id}
+                            style={{
+                              position: "relative",
+                              border: "1px solid #eef2f7",
+                              borderRadius: 10,
+                              overflow: "hidden",
+                              background: "#f8fafc",
+                              aspectRatio: "1",
+                            }}
+                          >
+                            <img
+                              src={img.image_url}
+                              alt={img.alt_text || "Gallery image"}
+                              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                            />
+                            <button
+                              type="button"
+                              onClick={() => deleteGalleryImage(img.id)}
+                              style={{
+                                position: "absolute",
+                                top: 6,
+                                right: 6,
+                                background: "rgba(0,0,0,0.6)",
+                                color: "#fff",
+                                border: "none",
+                                borderRadius: 6,
+                                width: 26,
+                                height: 26,
+                                fontSize: 14,
+                                lineHeight: 1,
+                                cursor: "pointer",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                              }}
+                            >
+                              ×
+                            </button>
+                          </div>
+                        ))}
+                      </div>
                     )}
                   </div>
                 </div>
